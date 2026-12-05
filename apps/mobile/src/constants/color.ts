@@ -1,20 +1,26 @@
 export const colors = {
-  primary: "#9D65FD",
-  primaryLight: "#C5A5FF",
-  primaryDark: "#7741D9",
-  primarySoft: "#F1E9FF",
+  primary: "#F2C94C",
+  primaryLight: "#FFE7A3",
+  primaryDark: "#C99A00",
+  primarySoft: "#FFF7DB",
 
   pink: "#f770cd",
 
   background: "#FFFFFF",
-  foreground: "#12121f",
+  foreground: "#16181D",
 
-  accent: "#ffe45c",
+  accent: "#F2C94C",
 
-  text: "#12121F",
-  textSecondary: "#8C8999",
+  text: "#16181D",
+  textSecondary: "#626873",
 
-  border: "#E8E5EE",
+  border: "#E2E5EB",
+
+  surface: "#FFFFFF",
+  mutedSurface: "#F1F2F5",
+  error: "#B42318",
+  warning: "#F79009",
+  success: "#16794C",
 
   white: "#FFFFFF",
   black: "#000000",
