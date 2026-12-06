@@ -4,6 +4,7 @@
   "main": "expo-router/entry",
   "dependencies": {
     "@expo-google-fonts/nunito": "^0.4.2",
+    "@expo-google-fonts/poppins": "^0.4.1",
     "@expo/ui": "~58.0.29",
     "@hookform/resolvers": "^7.0.8",
     "@react-navigation/bottom-tabs": "^7.22.0",
