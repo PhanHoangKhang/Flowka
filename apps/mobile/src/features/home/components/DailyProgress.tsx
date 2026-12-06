@@ -38,7 +38,7 @@ export default function DailyProgress({ completed, total }: Props) {
 
       <View style={styles.stats}>
         <StatItem
-          icon={<ListChecks size={17} color="rgba(255,255,255,0.65)" />}
+          icon={<ListChecks size={17} color={colors.textSecondary} />}
           value={total}
           label="Total"
         />
@@ -89,8 +89,8 @@ const styles = StyleSheet.create({
   container: {
     borderRadius: 22,
     borderWidth: 1,
-    borderColor: "rgba(255,255,255,0.08)",
-    backgroundColor: "rgba(255,255,255,0.04)",
+    borderColor: colors.border,
+    backgroundColor: colors.mutedSurface,
     padding: 16,
   },
 
@@ -111,8 +111,9 @@ const styles = StyleSheet.create({
   },
 
   percentage: {
-    color: colors.white,
-    fontSize: 21,
+    color: colors.text,
+    fontFamily: "Poppins_400Regular",
+    fontSize: 23,
     fontWeight: "800",
   },
 
@@ -122,19 +123,21 @@ const styles = StyleSheet.create({
   },
 
   title: {
-    color: colors.white,
-    fontSize: 16,
+    color: colors.text,
+    fontFamily: "Poppins_400Regular",
+    fontSize: 18,
     fontWeight: "700",
   },
 
   subtitle: {
-    color: "rgba(255,255,255,0.65)",
-    fontSize: 12,
+    color: colors.textSecondary,
+    fontFamily: "Poppins_400Regular",
+    fontSize: 14,
   },
 
   track: {
     height: 8,
-    backgroundColor: "rgba(255,255,255,0.10)",
+    backgroundColor: colors.border,
     borderRadius: 8,
     overflow: "hidden",
   },
@@ -157,22 +160,24 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
     gap: 6,
-    backgroundColor: "rgba(255,255,255,0.04)",
+    backgroundColor: colors.mutedSurface,
     borderWidth: 1,
-    borderColor: "rgba(255,255,255,0.06)",
+    borderColor: colors.border,
     borderRadius: 16,
     paddingVertical: 10,
   },
 
   statValue: {
-    color: colors.white,
-    fontSize: 20,
+    color: colors.text,
+    fontFamily: "Poppins_400Regular",
+    fontSize: 22,
     fontWeight: "800",
   },
 
   statLabel: {
-    color: "rgba(255,255,255,0.65)",
-    fontSize: 11,
+    color: colors.textSecondary,
+    fontFamily: "Poppins_400Regular",
+    fontSize: 13,
     textAlign: "center",
   },
 });

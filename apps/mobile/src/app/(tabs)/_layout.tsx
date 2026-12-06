@@ -7,7 +7,7 @@ import { colors } from "@/constants/color";
 
 export default function TabsLayout() {
   return (
-    <View style={{ flex: 1, backgroundColor: colors.foreground }}>
+    <View style={{ flex: 1, backgroundColor: colors.background }}>
       <AppHeader />
 
       <Tabs
@@ -15,7 +15,7 @@ export default function TabsLayout() {
         screenOptions={{
           headerShown: false,
           sceneStyle: {
-            backgroundColor: colors.foreground,
+            backgroundColor: colors.background,
           },
         }}
       >

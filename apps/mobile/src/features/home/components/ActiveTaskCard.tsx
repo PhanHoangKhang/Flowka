@@ -58,7 +58,7 @@ export default function ActiveTaskCard() {
             <Text style={styles.title}>{task.title}</Text>
 
             <View style={styles.meta}>
-              <Clock size={14} color="rgba(255,255,255,0.6)" />
+              <Clock size={14} color={colors.textSecondary} />
               <Text style={styles.metaText}>{task.duration} min</Text>
               <Text style={styles.metaText}>·</Text>
               <Text style={styles.metaText}>{task.remainingTime}</Text>
@@ -92,16 +92,18 @@ const styles = StyleSheet.create({
   },
 
   sectionTitle: {
-    color: colors.white,
-    fontSize: 17,
+    color: colors.text,
+    fontFamily: "Poppins_400Regular",
+    fontSize: 19,
     fontWeight: "700",
   },
 
   count: {
     color: colors.primary,
-    fontSize: 12,
+    fontFamily: "Poppins_400Regular",
+    fontSize: 14,
     fontWeight: "700",
-    backgroundColor: "rgba(157,101,253,0.12)",
+    backgroundColor: colors.primarySoft,
     paddingHorizontal: 8,
     paddingVertical: 3,
     borderRadius: 20,
@@ -116,9 +118,9 @@ const styles = StyleSheet.create({
     width: 250,
     borderRadius: 20,
     padding: 16,
-    backgroundColor: "rgba(255,255,255,0.04)",
+    backgroundColor: colors.mutedSurface,
     borderWidth: 1,
-    borderColor: "rgba(255,255,255,0.08)",
+    borderColor: colors.border,
     gap: 12,
   },
 
@@ -129,13 +131,15 @@ const styles = StyleSheet.create({
   },
 
   category: {
-    color: "rgba(255,255,255,0.55)",
-    fontSize: 12,
+    color: colors.textSecondary,
+    fontFamily: "Poppins_400Regular",
+    fontSize: 14,
   },
 
   title: {
-    color: colors.white,
-    fontSize: 16,
+    color: colors.text,
+    fontFamily: "Poppins_400Regular",
+    fontSize: 18,
     fontWeight: "700",
     minHeight: 40,
   },
@@ -147,13 +151,14 @@ const styles = StyleSheet.create({
   },
 
   metaText: {
-    color: "rgba(255,255,255,0.6)",
-    fontSize: 12,
+    color: colors.textSecondary,
+    fontFamily: "Poppins_400Regular",
+    fontSize: 14,
   },
 
   progressTrack: {
     height: 6,
-    backgroundColor: "rgba(255,255,255,0.08)",
+    backgroundColor: colors.border,
     borderRadius: 6,
     overflow: "hidden",
   },

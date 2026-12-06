@@ -96,7 +96,7 @@ export default function HomeScreen() {
           <TaskSection
             title="Next"
             tasks={unfinishedTasks}
-            color={colors.white}
+            color={colors.text}
           />
 
           <UpcomingSection items={upcomingTasks} />
@@ -109,12 +109,12 @@ export default function HomeScreen() {
 const styles = StyleSheet.create({
   safeArea: {
     flex: 1,
-    backgroundColor: colors.foreground,
+    backgroundColor: colors.background,
   },
 
   screen: {
     flex: 1,
-    backgroundColor: colors.foreground,
+    backgroundColor: colors.background,
   },
 
   scrollContent: {
@@ -126,9 +126,9 @@ const styles = StyleSheet.create({
 
   dateContainer: {
     gap: 14,
-    backgroundColor: "rgba(255,255,255,0.04)",
+    backgroundColor: colors.mutedSurface,
     borderWidth: 1,
-    borderColor: "rgba(255,255,255,0.06)",
+    borderColor: colors.border,
     borderRadius: 20,
     padding: 16,
   },
@@ -140,14 +140,16 @@ const styles = StyleSheet.create({
   },
 
   dateTitle: {
-    color: colors.white,
-    fontSize: 16,
+    color: colors.text,
+    fontFamily: "Poppins_400Regular",
+    fontSize: 18,
     fontWeight: "700",
   },
 
   month: {
-    color: "rgba(255,255,255,0.55)",
-    fontSize: 12,
+    color: colors.textSecondary,
+    fontFamily: "Poppins_400Regular",
+    fontSize: 14,
   },
 
   dateRow: {
@@ -161,8 +163,9 @@ const styles = StyleSheet.create({
   },
 
   dayLabel: {
-    color: "rgba(255,255,255,0.5)",
-    fontSize: 11,
+    color: colors.textSecondary,
+    fontFamily: "Poppins_400Regular",
+    fontSize: 13,
   },
 
   dateNumber: {
@@ -178,13 +181,14 @@ const styles = StyleSheet.create({
   },
 
   numberText: {
-    color: colors.white,
-    fontSize: 14,
+    color: colors.text,
+    fontFamily: "Poppins_400Regular",
+    fontSize: 16,
     fontWeight: "600",
   },
 
   todayText: {
-    color: colors.white,
+    color: colors.text,
     fontWeight: "800",
   },
 });

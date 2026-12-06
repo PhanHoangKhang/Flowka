@@ -12,7 +12,7 @@ export default function HomeHeader() {
       </View>
 
       <View style={styles.notification}>
-        <Bell size={22} color={colors.white} />
+        <Bell size={22} color={colors.text} />
         <View style={styles.notificationDot} />
       </View>
     </View>
@@ -32,14 +32,16 @@ const styles = StyleSheet.create({
   },
 
   greeting: {
-    color: colors.white,
-    fontSize: 26,
+    color: colors.text,
+    fontFamily: "Poppins_400Regular",
+    fontSize: 28,
     fontWeight: "800",
   },
 
   subtitle: {
-    color: "rgba(255,255,255,0.55)",
-    fontSize: 13,
+    color: colors.textSecondary,
+    fontFamily: "Poppins_400Regular",
+    fontSize: 15,
   },
 
   notification: {

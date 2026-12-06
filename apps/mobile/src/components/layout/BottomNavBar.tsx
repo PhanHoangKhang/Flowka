@@ -25,7 +25,7 @@ export default function BottomNavBar() {
             <View style={[styles.iconContainer, active && styles.active]}>
               <Icon
                 size={20}
-                color={active ? colors.white : "rgba(255,255,255,0.65)"}
+                color={active ? colors.text : colors.textSecondary}
               />
             </View>
 
@@ -53,9 +53,9 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     justifyContent: "space-around",
     alignItems: "center",
-    backgroundColor: "rgba(255,255,255,0.06)",
+    backgroundColor: colors.border,
     borderWidth: 1,
-    borderColor: "rgba(255,255,255,0.08)",
+    borderColor: colors.border,
     borderRadius: 30,
     paddingVertical: 8,
     paddingHorizontal: 4,
@@ -81,12 +81,13 @@ const styles = StyleSheet.create({
   },
 
   label: {
-    color: "rgba(255,255,255,0.55)",
-    fontSize: 10,
+    color: colors.textSecondary,
+    fontFamily: "Poppins_400Regular",
+    fontSize: 12,
   },
 
   activeLabel: {
-    color: colors.white,
+    color: colors.text,
     fontWeight: "700",
   },
 

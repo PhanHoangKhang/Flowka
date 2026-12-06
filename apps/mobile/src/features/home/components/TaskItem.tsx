@@ -30,7 +30,7 @@ export default function TaskItem({ task }: Props) {
       {task.completed ? (
         <CircleCheck size={22} color="#4ADE80" />
       ) : (
-        <Circle size={22} color="rgba(255,255,255,0.7)" />
+        <Circle size={22} color={colors.textSecondary} />
       )}
 
       <View style={styles.content}>
@@ -39,7 +39,7 @@ export default function TaskItem({ task }: Props) {
         </Text>
 
         <View style={styles.meta}>
-          <Clock size={13} color="rgba(255,255,255,0.55)" />
+          <Clock size={13} color={colors.textSecondary} />
 
           <Text style={styles.metaText}>
             {timeRange ?? `${task.duration} min`}
@@ -62,7 +62,7 @@ const styles = StyleSheet.create({
     paddingVertical: 14,
     paddingHorizontal: 12,
     borderRadius: 16,
-    backgroundColor: "rgba(255,255,255,0.04)",
+    backgroundColor: colors.mutedSurface,
   },
 
   content: {
@@ -71,13 +71,14 @@ const styles = StyleSheet.create({
   },
 
   title: {
-    color: colors.white,
-    fontSize: 14,
+    color: colors.text,
+    fontFamily: "Poppins_400Regular",
+    fontSize: 16,
     fontWeight: "600",
   },
 
   completedTitle: {
-    color: "rgba(255,255,255,0.55)",
+    color: colors.textSecondary,
     textDecorationLine: "line-through",
   },
 
@@ -88,8 +89,9 @@ const styles = StyleSheet.create({
   },
 
   metaText: {
-    color: "rgba(255,255,255,0.55)",
-    fontSize: 12,
+    color: colors.textSecondary,
+    fontFamily: "Poppins_400Regular",
+    fontSize: 14,
   },
 
   category: {
@@ -101,7 +103,8 @@ const styles = StyleSheet.create({
 
   categoryText: {
     color: colors.text,
-    fontSize: 11,
+    fontFamily: "Poppins_400Regular",
+    fontSize: 13,
     fontWeight: "700",
   },
 });

@@ -13,7 +13,7 @@ type Props = {
 export default function TaskSection({
   title,
   tasks,
-  color = colors.white,
+  color = colors.text,
 }: Props) {
   return (
     <View style={styles.container}>
@@ -48,13 +48,15 @@ const styles = StyleSheet.create({
   },
 
   title: {
-    fontSize: 18,
+    fontFamily: "Poppins_400Regular",
+    fontSize: 20,
     fontWeight: "700",
   },
 
   count: {
-    color: "rgba(255,255,255,0.5)",
-    fontSize: 12,
+    color: colors.textSecondary,
+    fontFamily: "Poppins_400Regular",
+    fontSize: 14,
   },
 
   list: {

@@ -9,7 +9,7 @@ export default function AppHeader() {
       <Text style={styles.logo}>Flowka</Text>
 
       <Pressable style={styles.notification}>
-        <Bell size={20} color={colors.white} />
+        <Bell size={20} color={colors.text} />
         <View style={styles.notificationDot} />
       </Pressable>
     </View>
@@ -27,12 +27,13 @@ const styles = StyleSheet.create({
     paddingBottom: 10,
 
     borderBottomWidth: 1,
-    borderBottomColor: "rgba(255,255,255,0.08)",
+    borderBottomColor: colors.border,
   },
 
   logo: {
-    color: colors.white,
-    fontSize: 26,
+    color: colors.text,
+    fontFamily: "Poppins_400Regular",
+    fontSize: 28,
     fontWeight: "800",
     letterSpacing: -0.8,
   },

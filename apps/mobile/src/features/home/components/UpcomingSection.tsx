@@ -68,28 +68,31 @@ const styles = StyleSheet.create({
   },
 
   title: {
-    color: colors.white,
-    fontSize: 16,
+    color: colors.text,
+    fontFamily: "Poppins_400Regular",
+    fontSize: 18,
     fontWeight: "700",
   },
 
   viewAll: {
-    color: "rgba(255,255,255,0.65)",
-    fontSize: 13,
+    color: colors.textSecondary,
+    fontFamily: "Poppins_400Regular",
+    fontSize: 15,
   },
 
   empty: {
-    color: "rgba(255,255,255,0.5)",
-    fontSize: 14,
+    color: colors.textSecondary,
+    fontFamily: "Poppins_400Regular",
+    fontSize: 16,
   },
 
   item: {
     flexDirection: "row",
     alignItems: "center",
     gap: 12,
-    backgroundColor: "rgba(255,255,255,0.04)",
+    backgroundColor: colors.mutedSurface,
     borderWidth: 1,
-    borderColor: "rgba(255,255,255,0.06)",
+    borderColor: colors.border,
     borderRadius: 18,
     padding: 14,
   },
@@ -108,14 +111,16 @@ const styles = StyleSheet.create({
   },
 
   itemTitle: {
-    color: colors.white,
-    fontSize: 14,
+    color: colors.text,
+    fontFamily: "Poppins_400Regular",
+    fontSize: 16,
     fontWeight: "700",
   },
 
   meta: {
-    color: "rgba(255,255,255,0.55)",
-    fontSize: 12,
+    color: colors.textSecondary,
+    fontFamily: "Poppins_400Regular",
+    fontSize: 14,
   },
 
   daysBadge: {
@@ -126,8 +131,9 @@ const styles = StyleSheet.create({
   },
 
   daysText: {
-    color: colors.white,
-    fontSize: 11,
+    color: colors.text,
+    fontFamily: "Poppins_400Regular",
+    fontSize: 13,
     fontWeight: "700",
   },
 });
