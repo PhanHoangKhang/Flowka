@@ -1,5 +1,5 @@
 import { View, Text, StyleSheet } from "react-native";
-import { CalendarDays, GraduationCap, ChevronRight } from "lucide-react-native";
+import { CalendarDays, GraduationCap } from "lucide-react-native";
 import { colors } from "@/constants/color";
 import type { UpcomingItem } from "../data/mockTasks";
 

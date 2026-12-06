@@ -3,7 +3,6 @@ import { SafeAreaView } from "react-native-safe-area-context";
 
 import { colors } from "@/constants/color";
 
-import HomeHeader from "@/features/home/components/HomeHeader";
 import DailyProgress from "@/features/home/components/DailyProgress";
 import ActiveTaskCard from "@/features/home/components/ActiveTaskCard";
 import TaskSection from "@/features/home/components/TaskSection";
