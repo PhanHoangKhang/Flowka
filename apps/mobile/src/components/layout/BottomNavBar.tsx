@@ -1,6 +1,12 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Pressable, View, Text, StyleSheet } from "react-native";
 import { router, usePathname, type Href } from "expo-router";
+import Animated, {
+  interpolateColor,
+  useAnimatedStyle,
+  useSharedValue,
+  withTiming,
+} from "react-native-reanimated";
 import {
   House,
   CalendarDays,
@@ -16,43 +22,82 @@ const tabs = [
   { label: "Progress", route: "/progress", icon: ChartNoAxesColumnIncreasing },
   { label: "Profile", route: "/profile", icon: UserRound },
 ] as const;
+const AnimatedPressable = Animated.createAnimatedComponent(Pressable);
 
 export default function BottomNavBar() {
   const pathname = usePathname();
-  const [hoveredTab, setHoveredTab] = useState<string | null>(null);
 
   return (
     <View style={styles.wrapper}>
       <View style={styles.container}>
         {tabs.map(({ label, route, icon: Icon }) => {
           const active = pathname === route || (route === "/" && pathname === "/index");
-          const highlighted = active || hoveredTab === label;
 
           return (
-            <Pressable
+            <NavTab
               key={label}
-              accessibilityRole="button"
-              accessibilityState={{ selected: active }}
-              onPress={() => router.push(route as Href)}
-              onHoverIn={() => setHoveredTab(label)}
-              onHoverOut={() => setHoveredTab(null)}
-              style={[styles.tab, highlighted && styles.highlightedTab]}
-            >
-              <View style={styles.iconContainer}>
-                <Icon
-                  size={20}
-                  color={highlighted ? colors.white : colors.text}
-                />
-              </View>
-
-              <Text style={[styles.label, highlighted && styles.highlightedLabel]}>
-                {label}
-              </Text>
-            </Pressable>
+              label={label}
+              route={route}
+              Icon={Icon}
+              active={active}
+            />
           );
         })}
       </View>
     </View>
+  );
+}
+
+function NavTab({
+  label,
+  route,
+  Icon,
+  active,
+}: {
+  label: string;
+  route: string;
+  Icon: (typeof tabs)[number]["icon"];
+  active: boolean;
+}) {
+  const [hovered, setHovered] = useState(false);
+  const hoverProgress = useSharedValue(0);
+
+  useEffect(() => {
+    hoverProgress.value = withTiming(hovered && !active ? 1 : 0, { duration: 180 });
+  }, [active, hovered, hoverProgress]);
+
+  const hoverStyle = useAnimatedStyle(() => ({
+    backgroundColor: interpolateColor(
+      hoverProgress.value,
+      [0, 1],
+      ["#FFFFFF", colors.border],
+    ),
+  }));
+  const highlighted = active || hovered;
+
+  return (
+    <AnimatedPressable
+      accessibilityRole="button"
+      accessibilityState={{ selected: active }}
+      onPress={() => router.push(route as Href)}
+      onHoverIn={() => setHovered(true)}
+      onHoverOut={() => setHovered(false)}
+      style={[styles.tab, hoverStyle, active && styles.activeTab]}
+    >
+      <View style={styles.iconContainer}>
+        <Icon size={20} color={active ? colors.white : highlighted ? colors.textSecondary : colors.text} />
+      </View>
+
+      <Text
+        style={[
+          styles.label,
+          highlighted && !active && styles.hoveredLabel,
+          active && styles.activeLabel,
+        ]}
+      >
+        {label}
+      </Text>
+    </AnimatedPressable>
   );
 }
 
@@ -85,7 +130,7 @@ const styles = StyleSheet.create({
     borderRadius: 30,
   },
 
-  highlightedTab: {
+  activeTab: {
     backgroundColor: colors.black,
   },
 
@@ -102,7 +147,11 @@ const styles = StyleSheet.create({
     fontSize: 12,
   },
 
-  highlightedLabel: {
+  hoveredLabel: {
+    color: colors.textSecondary,
+  },
+
+  activeLabel: {
     color: colors.white,
     fontWeight: "700",
   },
