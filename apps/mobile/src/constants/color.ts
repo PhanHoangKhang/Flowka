@@ -6,7 +6,7 @@ export const colors = {
 
   pink: "#f770cd",
 
-  background: "#FBF5E7",
+  background: "#FDFAF3",
   foreground: "#16181D",
 
   accent: "#F6D978",

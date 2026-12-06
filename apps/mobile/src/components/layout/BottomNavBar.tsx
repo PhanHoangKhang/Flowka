@@ -1,39 +1,56 @@
-import { View, Text, StyleSheet } from "react-native";
+import { useState } from "react";
+import { Pressable, View, Text, StyleSheet } from "react-native";
+import { router, usePathname } from "expo-router";
 import {
   House,
   CalendarDays,
   ChartNoAxesColumnIncreasing,
   UserRound,
-  Plus,
 } from "lucide-react-native";
 
 import { colors } from "@/constants/color";
 
 const tabs = [
-  { label: "Home", icon: House, active: true },
-  { label: "Plan", icon: CalendarDays, active: false },
-  { label: "Progress", icon: ChartNoAxesColumnIncreasing, active: false },
-  { label: "Profile", icon: UserRound, active: false },
+  { label: "Home", route: "/", icon: House },
+  { label: "Plan", route: "/plan", icon: CalendarDays },
+  { label: "Progress", route: "/progress", icon: ChartNoAxesColumnIncreasing },
+  { label: "Profile", route: "/profile", icon: UserRound },
 ];
 
 export default function BottomNavBar() {
+  const pathname = usePathname();
+  const [hoveredTab, setHoveredTab] = useState<string | null>(null);
+
   return (
     <View style={styles.wrapper}>
       <View style={styles.container}>
-        {tabs.map(({ label, icon: Icon, active }) => (
-          <View key={label} style={styles.tab}>
-            <View style={[styles.iconContainer, active && styles.active]}>
-              <Icon
-                size={20}
-                color={active ? colors.text : colors.textSecondary}
-              />
-            </View>
+        {tabs.map(({ label, route, icon: Icon }) => {
+          const active = pathname === route || (route === "/" && pathname === "/index");
+          const highlighted = active || hoveredTab === label;
 
-            <Text style={[styles.label, active && styles.activeLabel]}>
-              {label}
-            </Text>
-          </View>
-        ))}
+          return (
+            <Pressable
+              key={label}
+              accessibilityRole="button"
+              accessibilityState={{ selected: active }}
+              onPress={() => router.push(route)}
+              onHoverIn={() => setHoveredTab(label)}
+              onHoverOut={() => setHoveredTab(null)}
+              style={[styles.tab, highlighted && styles.highlightedTab]}
+            >
+              <View style={styles.iconContainer}>
+                <Icon
+                  size={20}
+                  color={highlighted ? colors.white : colors.text}
+                />
+              </View>
+
+              <Text style={[styles.label, highlighted && styles.highlightedLabel]}>
+                {label}
+              </Text>
+            </Pressable>
+          );
+        })}
       </View>
     </View>
   );
@@ -43,7 +60,6 @@ const styles = StyleSheet.create({
   wrapper: {
     flexDirection: "row",
     alignItems: "center",
-    gap: 12,
     marginHorizontal: 20,
     marginBottom: 10,
   },
@@ -53,12 +69,11 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     justifyContent: "space-around",
     alignItems: "center",
-    backgroundColor: colors.border,
+    backgroundColor: colors.white,
     borderWidth: 1,
     borderColor: colors.border,
-    borderRadius: 30,
-    paddingVertical: 8,
-    paddingHorizontal: 4,
+    borderRadius: 36,
+    padding: 6,
   },
 
   tab: {
@@ -66,37 +81,29 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     flex: 1,
     gap: 3,
+    minHeight: 58,
+    borderRadius: 30,
+  },
+
+  highlightedTab: {
+    backgroundColor: colors.black,
   },
 
   iconContainer: {
     width: 36,
-    height: 32,
-    borderRadius: 12,
+    height: 24,
     alignItems: "center",
     justifyContent: "center",
   },
 
-  active: {
-    backgroundColor: colors.primary,
-  },
-
   label: {
-    color: colors.textSecondary,
+    color: colors.text,
     fontFamily: "Poppins_400Regular",
     fontSize: 12,
   },
 
-  activeLabel: {
-    color: colors.text,
+  highlightedLabel: {
+    color: colors.white,
     fontWeight: "700",
-  },
-
-  addButton: {
-    width: 54,
-    height: 54,
-    borderRadius: 27,
-    backgroundColor: colors.primary,
-    alignItems: "center",
-    justifyContent: "center",
   },
 });
