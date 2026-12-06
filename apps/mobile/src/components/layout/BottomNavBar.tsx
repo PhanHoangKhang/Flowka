@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Pressable, View, Text, StyleSheet } from "react-native";
-import { router, usePathname } from "expo-router";
+import { router, usePathname, type Href } from "expo-router";
 import {
   House,
   CalendarDays,
@@ -15,7 +15,7 @@ const tabs = [
   { label: "Plan", route: "/plan", icon: CalendarDays },
   { label: "Progress", route: "/progress", icon: ChartNoAxesColumnIncreasing },
   { label: "Profile", route: "/profile", icon: UserRound },
-];
+] as const;
 
 export default function BottomNavBar() {
   const pathname = usePathname();
@@ -33,7 +33,7 @@ export default function BottomNavBar() {
               key={label}
               accessibilityRole="button"
               accessibilityState={{ selected: active }}
-              onPress={() => router.push(route)}
+              onPress={() => router.push(route as Href)}
               onHoverIn={() => setHoveredTab(label)}
               onHoverOut={() => setHoveredTab(null)}
               style={[styles.tab, highlighted && styles.highlightedTab]}
