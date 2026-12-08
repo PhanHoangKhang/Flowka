@@ -1,6 +1,6 @@
 # Flowka
 
-> Turn your plans into progress, one day at a time.
+-> Turn your plans into progress, one day at a time.
 
 Flowka is a daily execution companion that helps people keep track of what they have done, what they are working on, and what they need to do next. It brings planning, task execution, reminders, and activity history into one workflow.
 
